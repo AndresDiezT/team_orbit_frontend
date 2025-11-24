@@ -1,0 +1,384 @@
+<div class="register-page">
+    <!-- Background Effects -->
+    <div class="register-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="mesh-gradient"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Register Container -->
+    <div class="register-container">
+        <!-- Left Side - Branding -->
+        <div class="register-branding animate-in">
+            <div class="branding-content">
+                <!-- Logo -->
+                <div class="logo-section">
+                    <div class="logo-large">
+                        <div class="logo-icon-wrapper">
+                            <span class="logo-icon">◆</span>
+                            <div class="logo-glow"></div>
+                        </div>
+                        <h1 class="logo-text">TeamFlow</h1>
+                    </div>
+                    <p class="logo-tagline">Donde los equipos excepcionales trabajan juntos</p>
+                </div>
+
+                <!-- Main Message -->
+                <div class="main-message">
+                    <h2 class="branding-title">
+                        Únete a más de
+                        <span class="highlight">50,000 equipos</span>
+                        que confían en nosotros
+                    </h2>
+
+                    <p class="branding-description">
+                        Comienza gratis y descubre por qué TeamFlow es la plataforma
+                        de colaboración favorita de equipos en todo el mundo.
+                    </p>
+                </div>
+
+                <!-- Benefits Grid -->
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon-wrapper">
+                            <span class="benefit-icon">⚡</span>
+                        </div>
+                        <h4 class="benefit-title">Setup instantáneo</h4>
+                        <p class="benefit-text">Comienza en menos de 2 minutos</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon-wrapper">
+                            <span class="benefit-icon">🔒</span>
+                        </div>
+                        <h4 class="benefit-title">100% Seguro</h4>
+                        <p class="benefit-text">Encriptación de nivel bancario</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon-wrapper">
+                            <span class="benefit-icon">🎯</span>
+                        </div>
+                        <h4 class="benefit-title">Sin compromiso</h4>
+                        <p class="benefit-text">Cancela cuando quieras</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon-wrapper">
+                            <span class="benefit-icon">💝</span>
+                        </div>
+                        <h4 class="benefit-title">Gratis forever</h4>
+                        <p class="benefit-text">Plan gratuito sin límite de tiempo</p>
+                    </div>
+                </div>
+
+                <!-- Social Proof -->
+                <div class="social-proof">
+                    <div class="avatars-group">
+                        <div class="avatar">JD</div>
+                        <div class="avatar">MG</div>
+                        <div class="avatar">CR</div>
+                        <div class="avatar">AM</div>
+                        <div class="avatar-more">+500</div>
+                    </div>
+                    <div class="social-proof-text">
+                        <p class="social-proof-count">Más de 500 nuevos usuarios esta semana</p>
+                        <div class="rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.9/5 en Trustpilot</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial -->
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        La mejor decisión que tomamos este año. TeamFlow transformó
+                        completamente nuestra productividad y colaboración.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%238B7FFF'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-weight='bold'%3ELM%3C/text%3E%3C/svg%3E"
+                                alt="Avatar">
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Laura Martínez</div>
+                            <div class="author-role">CTO, TechStartup</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="register-form-container animate-in">
+            <div class="form-wrapper">
+                <!-- Back Link -->
+                <a routerLink="/" class="back-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    <span>Volver al inicio</span>
+                </a>
+
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h2 class="form-title">Crea tu cuenta gratis</h2>
+                    <p class="form-subtitle">
+                        ¿Ya tienes cuenta?
+                        <a routerLink="/login" class="form-link">Inicia sesión</a>
+                    </p>
+                </div>
+
+                <!-- Social Register -->
+                <div class="social-register">
+                    <button class="social-btn" (click)="registerWithGoogle()">
+                        <svg viewBox="0 0 24 24" class="social-icon">
+                            <path fill="#4285F4"
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path fill="#34A853"
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path fill="#FBBC05"
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                            <path fill="#EA4335"
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                        </svg>
+                        <span>Google</span>
+                    </button>
+
+                    <button class="social-btn" (click)="registerWithGithub()">
+                        <svg viewBox="0 0 24 24" class="social-icon" fill="currentColor">
+                            <path
+                                d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                        </svg>
+                        <span>Github</span>
+                    </button>
+                </div>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>O con tu email</span>
+                </div>
+
+                <!-- Register Form -->
+                <form (ngSubmit)="onSubmit()" class="register-form" autocomplete="off">
+                    <!-- Error Message -->
+                    <div class="alert alert-error" *ngIf="error">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span>{{ error }}</span>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="form-group" [class.has-error]="nameError">
+                        <label for="fullName" class="form-label">Nombre completo</label>
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </div>
+                            <input type="text" id="fullName" [(ngModel)]="credentials.full_name" name="fullName"
+                                placeholder="Andres Santiago Diez" class="form-input" (blur)="validateName()"
+                                (input)="validateName()" [disabled]="loading" autocomplete="name" required />
+                            <div class="input-status" *ngIf="credentials.full_name && !nameError">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="field-error" *ngIf="nameError">{{ nameError }}</span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group" [class.has-error]="emailError">
+                        <label for="email" class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <input type="email" id="email" [(ngModel)]="credentials.email" name="email"
+                                placeholder="andres@ejemplo.com" class="form-input" (blur)="validateEmail()"
+                                (input)="validateEmail()" [disabled]="loading" autocomplete="email" required />
+                            <div class="input-status" *ngIf="credentials.email && !emailError">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="field-error" *ngIf="emailError">{{ emailError }}</span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0110 0v4" />
+                                </svg>
+                            </div>
+                            <input [type]="showPassword ? 'text' : 'password'" id="password"
+                                [(ngModel)]="credentials.password" name="password"
+                                placeholder="Crea una contraseña segura" class="form-input"
+                                (input)="checkPasswordStrength()" [disabled]="loading" autocomplete="new-password"
+                                required />
+                            <button type="button" class="input-action" (click)="togglePasswordVisibility()"
+                                [disabled]="loading">
+                                <svg *ngIf="!showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg *ngIf="showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path
+                                        d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" />
+                                    <line x1="1" y1="1" x2="23" y2="23" />
+                                </svg>
+                            </button>
+
+                            <div class="password-strength" *ngIf="credentials.password">
+                                <div class="strength-bars">
+                                    <div class="strength-bar" [class.active]="passwordStrength >= 20"
+                                        [class]="getPasswordStrengthClass()"></div>
+                                    <div class="strength-bar" [class.active]="passwordStrength >= 40"
+                                        [class]="getPasswordStrengthClass()"></div>
+                                    <div class="strength-bar" [class.active]="passwordStrength >= 60"
+                                        [class]="getPasswordStrengthClass()"></div>
+                                    <div class="strength-bar" [class.active]="passwordStrength >= 80"
+                                        [class]="getPasswordStrengthClass()"></div>
+                                    <div class="strength-bar" [class.active]="passwordStrength >= 100"
+                                        [class]="getPasswordStrengthClass()"></div>
+                                </div>
+                                <span class="strength-label" [class]="getPasswordStrengthClass()" *ngIf="passwordScore">
+                                    {{ passwordScore }}
+                                </span>
+                            </div>
+
+                            <!-- Requirements -->
+                            <div class="requirements-list" *ngIf="credentials.password">
+                                <div class="requirement" *ngFor="let req of passwordRequirements" [class.met]="req.met">
+                                    <span class="req-icon">{{ req.met ? '✓' : req.icon }}</span>
+                                    <span class="req-label">{{ req.label }}</span>
+                                </div>
+                            </div>
+                            <div class="input-status success" *ngIf="isPasswordMatch">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </div>
+                            <div class="input-status error" *ngIf="isPasswordMismatch">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="15" y1="9" x2="9" y2="15" />
+                                    <line x1="9" y1="9" x2="15" y2="15" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0110 0v4" />
+                                </svg>
+                            </div>
+                            <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword"
+                                [(ngModel)]="credentials.confirm_password" name="confirmPassword"
+                                placeholder="Repite tu contraseña" class="form-input" [class.success]="isPasswordMatch"
+                                [class.error]="isPasswordMismatch" [disabled]="loading" autocomplete="new-password"
+                                required />
+                            <button type="button" class="input-action" (click)="toggleConfirmPasswordVisibility()"
+                                [disabled]="loading">
+                                <svg *ngIf="!showConfirmPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg *ngIf="showConfirmPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path
+                                        d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" />
+                                    <line x1="1" y1="1" x2="23" y2="23" />
+                                </svg>
+                            </button>
+                            <div class="input-status success" *ngIf="isPasswordMatch">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </div>
+                            <div class="input-status error" *ngIf="isPasswordMismatch">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="15" y1="9" x2="9" y2="15" />
+                                    <line x1="9" y1="9" x2="15" y2="15" />
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="field-success" *ngIf="isPasswordMatch">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Las contraseñas coinciden
+                        </span>
+                        <span class="field-error" *ngIf="isPasswordMismatch">
+                            Las contraseñas no coinciden
+                        </span>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="form-group">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" [(ngModel)]="acceptTerms" name="acceptTerms" [disabled]="loading" />
+                            <span class="checkbox-custom">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </span>
+                            <span class="checkbox-text">
+                                Acepto los
+                                <a href="#" class="text-link">Términos de Servicio</a>
+                                y la
+                                <a href="#" class="text-link">Política de Privacidad</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" [disabled]="loading || !canSubmit"
+                        [class.loading]="loading">
+                        <span *ngIf="!loading" class="btn-content">
+                            <span>Crear cuenta gratis</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </span>
+                        <span *ngIf="loading" class="btn-loading">
+                            <span class="spinner"></span>
+                            Creando tu cuenta...
+                        </span>
+                    </button>
+
+                    <!-- Footer Note -->
+                    <p class="form-footer-note">
+                        Al registrarte, aceptas recibir emails sobre actualizaciones del producto.
+                        Puedes darte de baja en cualquier momento.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

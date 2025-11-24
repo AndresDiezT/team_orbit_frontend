@@ -1,0 +1,406 @@
+<div class="landing-page">
+    <app-navbar></app-navbar>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text scroll-animate" style="animation-delay: 0.1s">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span>Nuevo: Integración con Slack y Teams</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Colabora sin límites.
+                        <br />
+                        <span class="gradient-text">Trabaja mejor</span>
+                        <span class="cursor-blink">.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        La plataforma todo-en-uno para gestionar proyectos, tareas y comunicación de equipo.
+                        Simple, elegante y extraordinariamente poderosa.
+                    </p>
+
+                    <div class="hero-cta">
+                        <button class="btn-primary magnetic-btn">
+                            <span>Comenzar Gratis</span>
+                            <div class="btn-glow"></div>
+                            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <button class="btn-outline magnetic-btn">
+                            <span>Ver Demo</span>
+                            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat" *ngFor="let stat of stats">
+                            <div class="stat-value">{{ stat.value }}</div>
+                            <div class="stat-label">{{ stat.label }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual scroll-animate" style="animation-delay: 0.3s">
+                    <div class="dashboard-preview parallax-card" data-speed="10">
+                        <div class="preview-glow"></div>
+                        <div class="preview-header">
+                            <div class="preview-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="preview-tabs">
+                                <span class="active">Dashboard</span>
+                                <span>Projects</span>
+                                <span>Team</span>
+                            </div>
+                        </div>
+                        <div class="preview-content">
+                            <div class="preview-sidebar">
+                                <div class="sidebar-item"></div>
+                                <div class="sidebar-item"></div>
+                                <div class="sidebar-item"></div>
+                                <div class="sidebar-item"></div>
+                            </div>
+                            <div class="preview-main">
+                                <div class="preview-card card-animated" style="animation-delay: 0.5s"></div>
+                                <div class="preview-card card-animated" style="animation-delay: 0.7s"></div>
+                                <div class="preview-card small card-animated" style="animation-delay: 0.9s"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-1 parallax-card" data-speed="15">
+                        <div class="card-icon">✓</div>
+                        <div class="card-content">
+                            <div class="card-title">Tarea completada</div>
+                            <div class="card-subtitle">Hace 2 minutos</div>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+
+                    <div class="floating-card card-2 parallax-card" data-speed="20">
+                        <div class="card-icon">💬</div>
+                        <div class="card-content">
+                            <div class="card-title">3 mensajes nuevos</div>
+                            <div class="card-subtitle">Equipo de diseño</div>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+
+                    <div class="floating-card card-3 parallax-card" data-speed="12">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-content">
+                            <div class="card-title">Proyecto actualizado</div>
+                            <div class="card-subtitle">85% completado</div>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-label">
+                    <span class="label-icon">✨</span>
+                    Características
+                </span>
+                <h2 class="section-title">
+                    Todo lo que necesitas
+                    <br />
+                    <span class="gradient-text">en un solo lugar</span>
+                </h2>
+                <p class="section-description">
+                    Herramientas poderosas diseñadas para equipos que buscan la excelencia
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card scroll-animate magnetic-btn" *ngFor="let feature of features; let i = index"
+                    [style.animation-delay]="(i * 0.1) + 's'">
+                    <div class="feature-gradient" [style.background]="feature.gradient"></div>
+                    <div class="feature-icon">{{ feature.icon }}</div>
+                    <h3 class="feature-title">{{ feature.title }}</h3>
+                    <p class="feature-description">{{ feature.description }}</p>
+                    <div class="feature-arrow">→</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-label">
+                    <span class="label-icon">⚡</span>
+                    Proceso
+                </span>
+                <h2 class="section-title">
+                    Empieza en
+                    <span class="gradient-text">minutos</span>
+                </h2>
+            </div>
+
+            <div class="steps">
+                <div class="step scroll-animate" style="animation-delay: 0.1s">
+                    <div class="step-number">
+                        <span>01</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="step-icon">🎨</div>
+                    <h3 class="step-title">Crea tu espacio</h3>
+                    <p class="step-description">Configura tu workspace personalizado e invita a tu equipo en segundos
+                    </p>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step scroll-animate" style="animation-delay: 0.3s">
+                    <div class="step-number">
+                        <span>02</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="step-icon">📁</div>
+                    <h3 class="step-title">Organiza proyectos</h3>
+                    <p class="step-description">Estructura tus proyectos y tareas con nuestra interfaz intuitiva</p>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step scroll-animate" style="animation-delay: 0.5s">
+                    <div class="step-number">
+                        <span>03</span>
+                        <div class="number-glow"></div>
+                    </div>
+                    <div class="step-icon">🚀</div>
+                    <h3 class="step-title">Colabora en tiempo real</h3>
+                    <p class="step-description">Trabaja junto a tu equipo sin fricciones ni limitaciones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="testimonials-background">
+            <div class="testimonials-gradient"></div>
+        </div>
+
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-label">
+                    <span class="label-icon">💜</span>
+                    Testimonios
+                </span>
+                <h2 class="section-title">
+                    Amado por equipos
+                    <br />
+                    <span class="gradient-text">de todo el mundo</span>
+                </h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card scroll-animate magnetic-btn"
+                    *ngFor="let testimonial of testimonials; let i = index" [style.animation-delay]="(i * 0.15) + 's'">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">{{ testimonial.text }}</p>
+                    <div class="testimonial-rating">
+                        <span *ngFor="let star of [1,2,3,4,5]">⭐</span>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <span>{{ testimonial.avatar }}</span>
+                            <div class="avatar-ring"></div>
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">{{ testimonial.name }}</div>
+                            <div class="author-role">{{ testimonial.role }} • {{ testimonial.company }}</div>
+                        </div>
+                    </div>
+                    <div class="card-shimmer"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header scroll-animate">
+                <span class="section-label">
+                    <span class="label-icon">💎</span>
+                    Precios
+                </span>
+                <h2 class="section-title">
+                    Planes para equipos
+                    <br />
+                    <span class="gradient-text">de todos los tamaños</span>
+                </h2>
+                <p class="section-description">
+                    Elige el plan perfecto para tu equipo. Cambia o cancela cuando quieras.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card scroll-animate magnetic-btn" style="animation-delay: 0.1s">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Starter</h3>
+                        <p class="pricing-tagline">Para equipos pequeños</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount">0</span>
+                        <span class="price-period">/mes</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check-icon">✓</span> SSO y seguridad avanzada</li>
+                        <li><span class="check-icon">✓</span> Onboarding personalizado</li>
+                    </ul>
+                    <button class="btn-outline full-width">
+                        <span>Contactar Ventas</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-background">
+            <div class="cta-gradient"></div>
+            <div class="cta-particles">
+                <div class="particle" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10]"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="cta-content scroll-animate">
+                <h2 class="cta-title">
+                    ¿Listo para transformar
+                    <br />
+                    <span class="gradient-text-white">tu equipo?</span>
+                </h2>
+                <p class="cta-description">
+                    Únete a más de 50,000 equipos que ya confían en Team Orbit para colaborar mejor
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn-primary large magnetic-btn">
+                        <span>Comenzar Gratis</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="btn-secondary-white large magnetic-btn">
+                        <span>Agendar Demo</span>
+                    </button>
+                </div>
+                <p class="cta-note">✨ Sin tarjeta de crédito • Cancela cuando quieras</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-glow"></div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand scroll-animate">
+                    <div class="logo">
+                        <div class="logo-icon-wrapper">
+                            <span class="logo-icon">◆</span>
+                        </div>
+                        <span class="logo-text">Team Orbit</span>
+                    </div>
+                    <p class="footer-tagline">Colaboración sin límites para equipos excepcionales</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links scroll-animate">
+                    <div class="footer-column">
+                        <h4>Producto</h4>
+                        <a href="#">Características</a>
+                        <a href="#">Precios</a>
+                        <a href="#">Integraciones</a>
+                        <a href="#">Roadmap</a>
+                        <a href="#">Changelog</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Recursos</h4>
+                        <a href="#">Documentación</a>
+                        <a href="#">API</a>
+                        <a href="#">Guías</a>
+                        <a href="#">Webinars</a>
+                        <a href="#">Centro de ayuda</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Empresa</h4>
+                        <a href="#">Sobre nosotros</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Carreras</a>
+                        <a href="#">Prensa</a>
+                        <a href="#">Contacto</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <a href="#">Privacidad</a>
+                        <a href="#">Términos</a>
+                        <a href="#">Seguridad</a>
+                        <a href="#">Cookies</a>
+                        <a href="#">GDPR</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom scroll-animate">
+                <p>© 2025 Team Orbit. Hecho con 💜 en Bogotá. Todos los derechos reservados.</p>
+                <div class="footer-badges">
+                    <span class="badge">🔒 SOC 2 Certified</span>
+                    <span class="badge">⚡ 99.9% Uptime</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>

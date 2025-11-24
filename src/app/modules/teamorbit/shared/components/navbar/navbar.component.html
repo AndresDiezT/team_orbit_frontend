@@ -1,0 +1,54 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+    <div class="scroll-progress" [style.width.%]="scrollProgress"></div>
+
+    <div class="container">
+        <div class="navbar-content">
+            <div class="logo" data-scroll data-scroll-speed="0.5" routerLink="/">
+                <div class="logo-icon-wrapper">
+                    <span class="logo-icon">◆</span>
+                    <div class="logo-glow"></div>
+                </div>
+                <span class="logo-text">Team Orbit</span>
+            </div>
+
+            <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" [class.active]="isMenuOpen" *ngIf="router.url === '/'">
+                <a (click)="scrollToSection('features')" class="nav-link">
+                    <span>Características</span>
+                    <div class="nav-link-underline"></div>
+                </a>
+                <a (click)="scrollToSection('how-it-works')" class="nav-link">
+                    <span>Cómo Funciona</span>
+                    <div class="nav-link-underline"></div>
+                </a>
+                <a (click)="scrollToSection('testimonials')" class="nav-link">
+                    <span>Testimonios</span>
+                    <div class="nav-link-underline"></div>
+                </a>
+                <a (click)="scrollToSection('pricing')" class="nav-link">
+                    <span>Precios</span>
+                    <div class="nav-link-underline"></div>
+                </a>
+            </div>
+            <div class="right-buttons">
+                <button class="btn-secondary" routerLink="/login" *ngIf="!(authService.isAuthenticated())">
+                    <span>Iniciar Sesión</span>
+                    <div class="btn-shine"></div>
+                </button>
+                <button class="btn-secondary" routerLink="/boards" *ngIf="(authService.isAuthenticated())">
+                    <span>Dashboard</span>
+                    <div class="btn-shine"></div>
+                </button>
+                <button class="btn-logout" *ngIf="(authService.isAuthenticated())" (click)="logout()">
+                    <span>Cerrar Sesión</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
