@@ -1,0 +1,694 @@
+<div class="user-management-page">
+    <!-- Error Toast -->
+    <div class="error-toast" *ngIf="showError" [class.show]="showError">
+        <div class="error-content">
+            <div class="error-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+            </div>
+            <span class="error-message">{{ errorMessage }}</span>
+            <button class="error-close" (click)="closeError()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="page-title">
+                        <span class="title-icon">👥</span>
+                        Gestión de Usuarios
+                    </h1>
+                    <p class="page-subtitle">Administra usuarios, importa y exporta datos</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" (click)="toggleCharts()" [class.active]="showCharts">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                    </button>
+                    <button class="btn-secondary" (click)="exportToExcel()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>Exportar</span>
+                    </button>
+                    <button class="btn-primary" (click)="openImportModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <span>Importar Excel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-section" *ngIf="statistics && !loadingStats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                            <path d="M16 3.13a4 4 0 010 7.75" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">{{ statistics.total_users }}</div>
+                        <div class="stat-label">Total Usuarios</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">{{ statistics.active_users }}</div>
+                        <div class="stat-label">Usuarios Activos</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="15" y1="9" x2="9" y2="15" />
+                            <line x1="9" y1="9" x2="15" y2="15" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">{{ statistics.inactive_users }}</div>
+                        <div class="stat-label">Usuarios Inactivos</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">{{ statistics.users_by_role['Administrador'] || 0 }}</div>
+                        <div class="stat-label">Administradores</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section" *ngIf="showCharts && statistics">
+        <div class="container">
+            <div class="charts-grid">
+                <div class="chart-card ">
+                    <h3 class="chart-title">Distribución por Rol</h3>
+                    <canvas id="roleChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Registros Mensuales</h3>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <div class="container">
+            <div class="filters-card">
+                <!-- Basic Filters -->
+                <div class="basic-filters">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="search-icon">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg>
+                        <input type="text" [(ngModel)]="filters.search" (input)="applyFilters()"
+                            placeholder="Buscar por email o nombre..." class="search-input" />
+                    </div>
+
+                    <select [(ngModel)]="filters.role" (change)="applyFilters()" class="filter-select">
+                        <option value="">Todos los roles</option>
+                        <option value="Usuario">Usuario</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+
+                    <select [(ngModel)]="filters.is_active" (change)="applyFilters()" class="filter-select">
+                        <option value="">Todos los estados</option>
+                        <option value="true">Activos</option>
+                        <option value="false">Inactivos</option>
+                    </select>
+
+                    <button class="btn-filter-toggle" (click)="toggleAdvancedFilters()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="4" y1="21" x2="4" y2="14" />
+                            <line x1="4" y1="10" x2="4" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12" y2="3" />
+                            <line x1="20" y1="21" x2="20" y2="16" />
+                            <line x1="20" y1="12" x2="20" y2="3" />
+                            <line x1="1" y1="14" x2="7" y2="14" />
+                            <line x1="9" y1="8" x2="15" y2="8" />
+                            <line x1="17" y1="16" x2="23" y2="16" />
+                        </svg>
+                        <span>Filtros Avanzados</span>
+                    </button>
+
+                    <button class="btn-clear" (click)="clearFilters()"
+                        *ngIf="filters.search || filters.role || filters.is_active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                        <span>Limpiar</span>
+                    </button>
+                </div>
+
+                <!-- Advanced Filters -->
+                <div class="advanced-filters" *ngIf="showAdvancedFilters">
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha desde</label>
+                        <input type="date" [(ngModel)]="filters.date_from" (change)="applyFilters()"
+                            class="filter-input" />
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha hasta</label>
+                        <input type="date" [(ngModel)]="filters.date_to" (change)="applyFilters()"
+                            class="filter-input" />
+                    </div>
+                </div>
+
+                <!-- Results Info -->
+                <div class="results-info">
+                    <span class="results-count">
+                        Mostrando {{ paginatedUsers.length }} de {{ filteredUsers.length }} usuarios
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-section">
+        <div class="container">
+            <div class="table-card">
+                <div class="table-wrapper" *ngIf="!loading">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Nombre Completo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Fecha Creación</th>
+                                <th>Último Login</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let user of paginatedUsers" class="table-row">
+                                <td class="user-id">{{ user.id }}</td>
+                                <td class="user-email">{{ user.email }}</td>
+                                <td class="user-name">{{ user.full_name }}</td>
+                                <td>
+                                    <span class="role-badge" [class]="user.role.toLowerCase()">
+                                        {{ user.role }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status-badge" [class.active]="user.is_active"
+                                        [class.inactive]="!user.is_active">
+                                        {{ user.is_active ? 'Activo' : 'Inactivo' }}
+                                    </span>
+                                </td>
+                                <td class="user-date">{{ user.joined_at | date:'dd/MM/yyyy HH:mm' }}</td>
+                                <td class="user-date">{{ user.last_login ? (user.last_login | date:'dd/MM/yyyy HH:mm') :
+                                    'Nunca' }}</td>
+                                <td class="actions-cell">
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit" (click)="openEditModal(user)" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                                                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn" [class.activate]="!user.is_active"
+                                            [class.deactivate]="user.is_active" (click)="toggleUserStatus(user)"
+                                            [title]="user.is_active ? 'Desactivar' : 'Activar'">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                *ngIf="user.is_active">
+                                                <circle cx="12" cy="12" r="10" />
+                                                <line x1="15" y1="9" x2="9" y2="15" />
+                                                <line x1="9" y1="9" x2="15" y2="15" />
+                                            </svg>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                *ngIf="!user.is_active">
+                                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                                <polyline points="22 4 12 14.01 9 11.01" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" *ngIf="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Cargando usuarios...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" *ngIf="!loading && filteredUsers.length === 0">
+                    <div class="empty-icon">🔍</div>
+                    <h3 class="empty-title">No se encontraron usuarios</h3>
+                    <p class="empty-text">Intenta ajustar los filtros o importa nuevos usuarios</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" *ngIf="!loading && filteredUsers.length > 0">
+                    <button class="pagination-btn" (click)="currentPage = currentPage - 1; applyFilters()"
+                        [disabled]="currentPage === 1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="15 18 9 12 15 6" />
+                        </svg>
+                    </button>
+
+                    <div class="pagination-info">
+                        Página {{ currentPage }} de {{ totalPages }}
+                    </div>
+
+                    <button class="pagination-btn" (click)="currentPage = currentPage + 1; applyFilters()"
+                        [disabled]="currentPage === totalPages">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal-overlay" *ngIf="showImportModal" (click)="closeImportModal()">
+        <div class="modal-content large" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Importar Usuarios desde Excel</h2>
+                <button class="modal-close" (click)="closeImportModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- File Upload -->
+                <div class="upload-section" *ngIf="!validationResult">
+                    <div class="upload-area" [class.has-file]="selectedFile">
+                        <input type="file" id="fileInput" accept=".xlsx,.xls" (change)="onFileSelected($event)"
+                            style="display: none" />
+                        <label for="fileInput" class="upload-label">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" y1="3" x2="12" y2="15" />
+                                </svg>
+                            </div>
+                            <div class="upload-text">
+                                <p class="upload-title">
+                                    {{ selectedFile ? selectedFile.name : 'Haz clic o arrastra un archivo Excel' }}
+                                </p>
+                                <p class="upload-subtitle">Formatos soportados: .xlsx, .xls</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="required-columns">
+                        <h4>Columnas requeridas:</h4>
+                        <div class="columns-list">
+                            <span class="column-tag">email</span>
+                            <span class="column-tag">full_name</span>
+                            <span class="column-tag">password</span>
+                            <span class="column-tag">role</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Result -->
+                <div class="validation-section" *ngIf="validationResult">
+                    <div class="validation-summary">
+                        <div class="summary-card" [class.success]="validationResult.valid_sheets.length > 0">
+                            <div class="summary-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                            </div>
+                            <div class="summary-info">
+                                <div class="summary-value">{{ validationResult.valid_sheets.length }}</div>
+                                <div class="summary-label">Hojas válidas</div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                </svg>
+                            </div>
+                            <div class="summary-info">
+                                <div class="summary-value">{{ validationResult.total_sheets }}</div>
+                                <div class="summary-label">Total de hojas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sheet Selection -->
+                    <div class="sheets-selection" *ngIf="validationResult.valid_sheets.length > 1">
+                        <h4>Selecciona la hoja a importar:</h4>
+                        <div class="sheets-grid">
+                            <div class="sheet-card" *ngFor="let sheet of validationResult.sheets"
+                                [class.selected]="selectedSheet === sheet.sheet_name" [class.invalid]="!sheet.is_valid"
+                                (click)="sheet.is_valid && selectSheet(sheet.sheet_name)">
+                                <div class="sheet-header">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                    </svg>
+                                    <span class="sheet-name">{{ sheet.sheet_name }}</span>
+                                    <span class="sheet-status" *ngIf="sheet.is_valid">✓</span>
+                                    <span class="sheet-status error" *ngIf="!sheet.is_valid">✗</span>
+                                </div>
+                                <div class="sheet-info">
+                                    <span class="sheet-rows">{{ sheet.row_count }} filas</span>
+                                </div>
+                                <div class="sheet-validation" *ngIf="!sheet.is_valid">
+                                    <p class="error-text" *ngIf="sheet.missing_columns?.length">
+                                        Faltan: {{ sheet.missing_columns.join(', ') }}
+                                    </p>
+                                    <p class="error-text" *ngIf="sheet.invalid_columns?.length">
+                                        Inválidas: {{ sheet.invalid_columns.join(', ') }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single Sheet Auto-Selected -->
+                    <div class="sheet-auto-selected" *ngIf="validationResult.valid_sheets.length === 1">
+                        <div class="auto-selected-card">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                            <span>Hoja "{{ selectedSheet }}" seleccionada automáticamente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" (click)="closeImportModal()">
+                    Cancelar
+                </button>
+                <button class="btn-secondary" (click)="openPreview()" [disabled]="!selectedSheet || loading"
+                    *ngIf="validationResult">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>Vista Previa</span>
+                </button>
+                <button class="btn-primary" (click)="startImport()" [disabled]="!selectedSheet || loading"
+                    *ngIf="validationResult">
+                    <span>Iniciar Importación</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal-overlay" *ngIf="showPreviewModal" (click)="closePreview()">
+        <div class="modal-content extra-large" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <h2 class="modal-title">Vista Previa - {{ selectedSheet }}</h2>
+                    <span class="preview-count">{{ previewData.length }} filas</span>
+                </div>
+                <button class="modal-close" (click)="closePreview()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="preview-info" *ngIf="hasPreviewChanges">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    <span>Tienes cambios sin guardar. Recuerda guardar antes de cerrar.</span>
+                </div>
+
+                <div class="preview-table-wrapper">
+                    <table class="preview-table">
+                        <thead>
+                            <tr>
+                                <th>Fila</th>
+                                <th *ngFor="let col of previewData[0] | keyvalue">{{ col.key }}</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of previewData; let i = index">
+                                <td class="row-number">{{ i + 1 }}</td>
+                                <td *ngFor="let col of row | keyvalue">
+                                    <input *ngIf="editingRowIndex === i" type="text"
+                                        [ngModel]="getValue(editingRow!, col.key)"
+                                        (ngModelChange)="setValue(editingRow!, col.key, $event)" />
+                                    <span *ngIf="editingRowIndex !== i">{{ col.value }}</span>
+                                </td>
+                                <td class="actions-cell">
+                                    <div class="action-buttons" *ngIf="editingRowIndex !== i">
+                                        <button class="action-btn edit" (click)="editRow(row, i)" title="Editar fila">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                                                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn delete" (click)="removeRow(i)" title="Eliminar fila">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <polyline points="3 6 5 6 21 6" />
+                                                <path
+                                                    d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="action-buttons" *ngIf="editingRowIndex === i">
+                                        <button class="action-btn save" (click)="saveEdit()" title="Guardar cambios">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <polyline points="20 6 9 17 4 12" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn cancel" (click)="cancelEdit()" title="Cancelar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <line x1="18" y1="6" x2="6" y2="18" />
+                                                <line x1="6" y1="6" x2="18" y2="18" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" (click)="closePreview()">
+                    Cerrar
+                </button>
+                <button class="btn-primary" (click)="savePreviewChanges()" *ngIf="hasPreviewChanges">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" />
+                        <polyline points="7 3 7 8 15 8" />
+                    </svg>
+                    <span>Guardar Cambios</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div class="modal-overlay" *ngIf="showProgressModal">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Importando Usuarios</h2>
+            </div>
+
+            <div class="modal-body">
+                <div class="progress-container" *ngIf="importProgress">
+                    <!-- Progress Bar -->
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill" [style.width.%]="importProgress.percentage || 0"
+                                [class.complete]="importProgress.type === 'complete'"
+                                [class.error]="importProgress.type === 'error'"></div>
+                        </div>
+                        <div class="progress-percentage">
+                            {{ importProgress.percentage || 0 }}%
+                        </div>
+                    </div>
+
+                    <!-- Progress Info -->
+                    <div class="progress-info">
+                        <div class="progress-message">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="progress-icon">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            <span>{{ importProgress.message }}</span>
+                        </div>
+
+                        <div class="progress-stats" *ngIf="importProgress.current">
+                            <div class="stat-item">
+                                <span class="stat-label">Procesados:</span>
+                                <span class="stat-value">{{ importProgress.current }} / {{ importProgress.total
+                                    }}</span>
+                            </div>
+                            <div class="stat-item success" *ngIf="importProgress.success">
+                                <span class="stat-label">Exitosos:</span>
+                                <span class="stat-value">{{ importProgress.success }}</span>
+                            </div>
+                            <div class="stat-item error" *ngIf="importProgress.errors">
+                                <span class="stat-label">Errores:</span>
+                                <span class="stat-value">{{ importProgress.errors }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Details -->
+                    <div class="error-details"
+                        *ngIf="importProgress.error_details && importProgress.error_details.length > 0">
+                        <h4>Errores Encontrados:</h4>
+                        <div class="error-list">
+                            <div class="error-item" *ngFor="let error of importProgress.error_details.slice(0, 10)">
+                                <span class="error-row">Fila {{ error.row }}:</span>
+                                <span class="error-message">{{ error.error }}</span>
+                            </div>
+                        </div>
+                        <p class="error-note" *ngIf="importProgress.error_details.length > 10">
+                            Mostrando 10 de {{ importProgress.error_details.length }} errores
+                        </p>
+                    </div>
+
+                    <!-- Completion Message -->
+                    <div class="completion-message" *ngIf="importProgress.type === 'complete'">
+                        <div class="completion-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <p class="completion-text">¡Importación completada!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions" *ngIf="importProgress?.type === 'complete' || importProgress?.type === 'error'">
+                <button class="btn-primary" (click)="closeProgress()">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal-overlay" *ngIf="showEditModal" (click)="closeEditModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Editar Usuario</h2>
+                <button class="modal-close" (click)="closeEditModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Nombre Completo</label>
+                    <input type="text" [(ngModel)]="editUserForm.full_name" class="form-input"
+                        placeholder="Ingresa el nombre completo" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" [(ngModel)]="editUserForm.email" class="form-input"
+                        placeholder="Ingresa el email" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Rol</label>
+                    <select [(ngModel)]="editUserForm.role" class="form-select">
+                        <option value="Usuario">Usuario</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" (click)="closeEditModal()">
+                    Cancelar
+                </button>
+                <button class="btn-primary" (click)="saveUserEdit()" [disabled]="loading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" />
+                        <polyline points="7 3 7 8 15 8" />
+                    </svg>
+                    <span>Guardar Cambios</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

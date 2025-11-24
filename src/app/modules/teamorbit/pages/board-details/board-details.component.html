@@ -1,0 +1,262 @@
+<div class="board-details-page" *ngIf="board">
+    <!-- Header -->
+    <div class="board-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="back-btn" (click)="goBack()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <div class="board-info">
+                        <h1 class="board-title">{{ board.name }}</h1>
+                        <p class="board-description" *ngIf="board.description">
+                            {{ board.description }}
+                        </p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-add-table" (click)="openCreateTableModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        <span>Nueva Lista</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="container" *ngIf="loading">
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Cargando tablero...</p>
+        </div>
+    </div>
+
+    <!-- Kanban Board -->
+    <div class="board-content" *ngIf="!loading">
+        <div class="kanban-container">
+            <div class="kanban-wrapper" cdkDropList cdkDropListOrientation="horizontal" [cdkDropListData]="tables"
+                (cdkDropListDropped)="dropTable($event)">
+                <!-- Table Column -->
+                <div class="kanban-column" *ngFor="let table of tables" cdkDrag>
+                    <div class="column-header">
+                        <div class="column-title-wrapper">
+                            <div class="column-drag-handle" cdkDragHandle>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="4" y1="8" x2="20" y2="8" />
+                                    <line x1="4" y1="16" x2="20" y2="16" />
+                                </svg>
+                            </div>
+                            <h3 class="column-title">{{ table.name }}</h3>
+                            <span class="column-count">{{ getTasksCount(table) }}</span>
+                        </div>
+                        <div class="column-actions">
+                            <button class="action-btn" (click)="openEditTableModal(table)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
+                            </button>
+                            <button class="action-btn delete" (click)="deleteTable(table)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path
+                                        d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="column-progress" *ngIf="getTasksCount(table) > 0">
+                        <div class="progress-fill"
+                            [style.width.%]="(getCompletedTasksCount(table) / getTasksCount(table)) * 100"></div>
+                    </div>
+
+                    <!-- Tasks List -->
+                    <div class="tasks-list" cdkDropList [id]="'table-' + table.id" [cdkDropListData]="table.tasks"
+                        [cdkDropListConnectedTo]="getConnectedLists()" (cdkDropListDropped)="dropTask($event, table)">
+                        <!-- Task Card -->
+                        <div class="task-card" *ngFor="let task of table.tasks" cdkDrag
+                            [class.completed]="task.is_completed">
+                            <div class="task-drag-preview" *cdkDragPreview>
+                                <div class="preview-content">
+                                    <span class="preview-title">{{ task.title }}</span>
+                                </div>
+                            </div>
+
+                            <div class="task-header">
+                                <button class="task-checkbox" (click)="toggleTaskComplete(task)"
+                                    [class.checked]="task.is_completed">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </button>
+                                <div class="task-priority" [class]="getPriorityClass(task.priority)">
+                                    <span class="priority-dot"></span>
+                                </div>
+                            </div>
+
+                            <h4 class="task-title" (click)="openEditTaskModal(task)">
+                                {{ task.title }}
+                            </h4>
+
+                            <p class="task-description" *ngIf="task.description">
+                                {{ task.description }}
+                            </p>
+
+                            <div class="task-footer">
+                                <span class="task-priority-label" [class]="getPriorityClass(task.priority)">
+                                    {{ task.priority }}
+                                </span>
+                                <div class="task-actions">
+                                    <button class="task-action-btn" (click)="openEditTaskModal(task)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                        </svg>
+                                    </button>
+                                    <button class="task-action-btn delete" (click)="deleteTask(task)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <polyline points="3 6 5 6 21 6" />
+                                            <path
+                                                d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="empty-tasks" *ngIf="!table.tasks || table.tasks.length === 0">
+                            <div class="empty-icon">📝</div>
+                            <p>No hay tareas aún</p>
+                        </div>
+                    </div>
+
+                    <!-- Add Task Button -->
+                    <button class="add-task-btn" (click)="openCreateTaskModal(table)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        <span>Agregar tarea</span>
+                    </button>
+                </div>
+
+                <!-- FIXED: Add Column Button - Solo el botón abre el modal, no toda la caja -->
+                <div class="kanban-column add-column">
+                    <button class="add-column-btn" (click)="openCreateTableModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        <span>Agregar lista</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Modal -->
+    <div class="modal-overlay" *ngIf="showTableModal" (click)="closeTableModal()">
+        <div class="modal-content small" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    {{ editingTable ? 'Editar Lista' : 'Nueva Lista' }}
+                </h2>
+                <button class="modal-close" (click)="closeTableModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <form (ngSubmit)="saveTable()" class="modal-form">
+                <div class="form-group">
+                    <label for="tableName" class="form-label">
+                        Nombre de la lista
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="tableName" [(ngModel)]="newTableName" name="name"
+                        placeholder="Ej: Por hacer, En progreso, Completado" class="form-input" required autofocus />
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" (click)="closeTableModal()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-submit">
+                        <span>{{ editingTable ? 'Guardar' : 'Crear Lista' }}</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal-overlay" *ngIf="showTaskModal" (click)="closeTaskModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    {{ editingTask ? 'Editar Tarea' : 'Nueva Tarea' }}
+                </h2>
+                <button class="modal-close" (click)="closeTaskModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <form (ngSubmit)="saveTask()" class="modal-form">
+                <div class="form-group">
+                    <label for="taskTitle" class="form-label">
+                        Título de la tarea
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="taskTitle" [(ngModel)]="newTask.title" name="title"
+                        placeholder="Ej: Diseñar landing page" class="form-input" required autofocus />
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription" class="form-label">
+                        Descripción
+                        <span class="optional">(opcional)</span>
+                    </label>
+                    <textarea id="taskDescription" [(ngModel)]="newTask.description" name="description"
+                        placeholder="Agrega más detalles sobre esta tarea..." class="form-textarea" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskPriority" class="form-label">Prioridad</label>
+                    <div class="priority-selector">
+                        <button type="button" class="priority-btn" *ngFor="let priority of priorities"
+                            [class.active]="newTask.priority === priority" [class]="getPriorityClass(priority)"
+                            (click)="newTask.priority = priority">
+                            <span class="priority-dot"></span>
+                            <span>{{ priority }}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" (click)="closeTaskModal()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-submit">
+                        <span>{{ editingTask ? 'Guardar Cambios' : 'Crear Tarea' }}</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+# Base image
+FROM node:20
+
+# Working directory inside container
+WORKDIR /app
+
+# Copy dependencies
+COPY package*.json ./
+
+# Install angular 15
+RUN npm install -g @angular/cli@15.2.0
+
+# Install dependencies
+RUN npm install
+
+# Copy all project files
+COPY . .
+
+# Expose Angular's default port
+EXPOSE 4200
+
+# Clean ngcc lock on startup avoid stuck build
+# CMD ["sh", "-c", "rm -f /app/node_modules/.ngcc_lock_file && npm start"]
+CMD ["npm", "start"]
