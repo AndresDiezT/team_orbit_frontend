@@ -75,11 +75,28 @@ body.dark-mode {
   --warning-color: #ffe066;
 }
 
-// Aplicar variables
+// Aplicar variables al html y body
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+// Asegurar que el tema oscuro tenga prioridad
+body.dark-mode {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+body.light-mode {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
 }
 
 // ============================================

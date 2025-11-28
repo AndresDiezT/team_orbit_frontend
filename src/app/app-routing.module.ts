@@ -12,6 +12,8 @@ import { BoardDetailsComponent } from './modules/teamorbit/pages/board-details/b
 import { RegisterComponent } from './modules/teamorbit/pages/register/register.component';
 import { AuthGuard } from './modules/teamorbit/core/guards/auth.guard';
 import { AdminUsersComponent } from './modules/teamorbit/pages/admin-users/admin-users.component';
+import { PrivacyComponent } from './modules/teamorbit/pages/privacy/privacy.component';
+import { AboutComponent } from './modules/teamorbit/pages/about/about.component';
 
 const routes: Routes = [
   {
@@ -24,6 +26,8 @@ const routes: Routes = [
       { path: 'boards', component: BoardListComponent, canActivate: [AuthGuard] },
       { path: 'boards/:id', component: BoardDetailsComponent, canActivate: [AuthGuard] },
       { path: 'admin/users', component: AdminUsersComponent, canActivate: [AuthGuard] },
+      { path: 'privacy', component: PrivacyComponent },
+      { path: 'about', component: AboutComponent },
       { path: '**', redirectTo: '' }
     ]
   },
