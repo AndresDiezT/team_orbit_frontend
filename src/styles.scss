@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'styles/variables';
 
 *,
 *::before,
@@ -32,3 +33,152 @@ button:active {
     transform: scale(0.98);
 }
 
+// ============================================
+// VARIABLES DEL TEMA
+// ============================================
+
+// Variables del tema claro (default)
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-tertiary: #adb5bd;
+  
+  --border-color: #dee2e6;
+  --shadow: rgba(0, 0, 0, 0.1);
+  
+  --primary-color: #8B7FFF;
+  --success-color: #4ECDC4;
+  --danger-color: #ff6b6b;
+  --warning-color: #ffd93d;
+}
+
+// Variables del tema oscuro (Opción A: más contraste)
+body.dark-mode {
+  --bg-primary: #0b1226;
+  --bg-secondary: #0f1724;
+  --bg-tertiary: #0b1628;
+
+  --text-primary: #e6eef8;
+  --text-secondary: #8d99ae;
+  --text-tertiary: #6c757d;
+
+  --border-color: #2d3748;
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  --primary-color: #b39cff;
+  --success-color: #5fd4cc;
+  --danger-color: #ff8787;
+  --warning-color: #ffe066;
+}
+
+// Aplicar variables al html y body
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+// Asegurar que el tema oscuro tenga prioridad
+body.dark-mode {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+body.light-mode {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+// ============================================
+// ESTILOS DEL BOTÓN DE TEMA
+// ============================================
+.theme-toggle {
+  background: rgba(139, 127, 255, 0.1) !important;
+  border: 2px solid rgba(139, 127, 255, 0.3) !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  
+  svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: #8B7FFF !important;
+    fill: none !important;
+    display: block !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(139, 127, 255, 0.3),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+  
+  &:hover {
+    background: rgba(139, 127, 255, 0.2) !important;
+    border-color: rgba(139, 127, 255, 0.6) !important;
+    transform: translateY(-2px) !important;
+    
+    svg {
+      stroke: #a99fff !important;
+      transform: rotate(15deg) scale(1.1) !important;
+    }
+
+    .btn-shine {
+      left: 100%;
+    }
+  }
+  
+  &:active {
+    transform: translateY(0) !important;
+  }
+}
+
+// Estilos en modo oscuro
+body.dark-mode .theme-toggle {
+  background: rgba(255, 215, 0, 0.1) !important;
+  border-color: rgba(255, 215, 0, 0.3) !important;
+
+  svg {
+    stroke: #ffd700 !important;
+  }
+
+  &:hover {
+    background: rgba(255, 215, 0, 0.2) !important;
+    border-color: rgba(255, 215, 0, 0.6) !important;
+
+    svg {
+      stroke: #ffed4e !important;
+    }
+  }
+}

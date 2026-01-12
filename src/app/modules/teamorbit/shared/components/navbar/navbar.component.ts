@@ -2,6 +2,7 @@ import { Component, HostListener, OnInit } from '@angular/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { ThemeService } from '../../../core/services/theme.service'; // AGREGAR
 
 @Component({
   selector: 'app-navbar',
@@ -15,7 +16,8 @@ export class NavbarComponent {
 
   constructor(
     public router: Router,
-    public authService: AuthService
+    public authService: AuthService,
+    public themeService: ThemeService // AGREGAR
   ) {}
 
   @HostListener('window:scroll', [])
@@ -41,5 +43,10 @@ export class NavbarComponent {
   logout() {
     this.authService.logout();
     this.router.navigate(['/login']);
+  }
+
+  // AGREGAR ESTE MÉTODO
+  toggleTheme() {
+    this.themeService.toggleTheme();
   }
 }
